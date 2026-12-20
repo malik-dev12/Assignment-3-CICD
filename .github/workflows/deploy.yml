@@ -23,17 +23,17 @@ jobs:
             exit 1
           fi
 
-deploy:
-needs: validate
-runs-on: ubuntu-latest
-environment:
-name: github-pages
-url: ${{ steps.deployment.outputs.page_url }}
-steps:
-- uses: actions/checkout@v4
-- uses: actions/configure-pages@v5
-- uses: actions/upload-pages-artifact@v3
-with:
-path: .
-- id: deployment
-uses: actions/deploy-pages@v4
+  deploy:
+    needs: validate
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4
